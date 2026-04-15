@@ -1,28 +1,25 @@
-package demo;
+package com.eazybytes.demo;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.web.client.TestRestTemplate;
-import org.springframework.boot.test.web.server.LocalServerPort;
-import org.springframework.beans.factory.annotation.Autowired;
 
-@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
-class GreetingIntegrationTest {
+@SpringBootTest(properties = {
+        "app.name=TestApp",
+        "app.version=1.0"
+})
+class PropertyTest {
 
-    @LocalServerPort
-    private int port;
+    @Value("${app.name}")
+    private String name;
 
-    @Autowired
-    private TestRestTemplate restTemplate;
+    @Value("${app.version}")
+    private String version;
 
     @Test
-    void testGreetingEndpoint() {
-        String response = restTemplate.getForObject(
-                "http://localhost:" + port + "/greet",
-                String.class
-        );
-
-        Assertions.assertEquals("Hello World", response);
+    void testProperties() {
+        Assertions.assertEquals("TestApp", name);
+        Assertions.assertEquals("1.0", version);
     }
 }

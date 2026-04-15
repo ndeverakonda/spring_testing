@@ -6,8 +6,12 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
+// try commenting @DirtiesContext to see failure
+import org.springframework.test.annotation.DirtiesContext;
+
 @SpringBootTest
-class DirtyContextFailTest {
+@DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_EACH_TEST_METHOD)
+class DirtyContextTest {
 
     @Autowired
     private CounterService counterService;
@@ -20,7 +24,7 @@ class DirtyContextFailTest {
 
     @Test
     void test2() {
-        // Fails because state is shared
+        // Without @DirtiesContext this will fail (count becomes 2)
         Assertions.assertEquals(0, counterService.getCount());
     }
 }
